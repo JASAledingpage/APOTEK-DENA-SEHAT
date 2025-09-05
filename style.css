@@ -1,0 +1,539 @@
+/* ------------------- */
+/* Reset & Globales    */
+/* ------------------- */
+:root {
+    --green-primary: #2e7d32;
+    --green-dark: #1b5e20;
+    --gold-accent: #c5a55d;
+    --white-color: #ffffff;
+    --text-dark: #333333;
+    --bg-light: #f9f6f1; /* Krem lembut */
+    --gray-light: #f4f4f4;
+    --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-premium: 0 8px 25px rgba(0, 0, 0, 0.1);
+    --font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    line-height: 1.7;
+    background-color: var(--white-color);
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    color: var(--green-primary);
+}
+
+h1 { font-size: 2.8rem; line-height: 1.2; }
+h2 { font-size: 2.2rem; margin-bottom: 20px; }
+h3 { font-size: 1.2rem; }
+
+section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title p {
+    max-width: 600px;
+    margin: 10px auto 0;
+    color: #666;
+}
+
+/* ------------------- */
+/* Header & Navigasi   */
+/* ------------------- */
+.sticky-header {
+    background-color: var(--white-color);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: var(--shadow-soft);
+}
+
+.sticky-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green-primary);
+    text-decoration: none;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li {
+    margin-left: 30px;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: var(--green-primary);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.main-nav ul li a:hover {
+    color: var(--gold-accent);
+}
+
+.hamburger-menu {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hamburger-menu span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--green-primary);
+    transition: all 0.3s ease;
+}
+
+/* ------------------- */
+/* Hero Section        */
+/* ------------------- */
+#hero {
+    position: relative;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white-color);
+    /* --- BARIS INI YANG DIUBAH --- */
+    background: url('hero-background.jpg') no-repeat center center/cover;
+    padding: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    color: var(--white-color);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin: 20px 0 30px;
+    font-weight: 300;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--green-primary);
+    color: var(--white-color);
+}
+.btn-primary:hover {
+    background-color: var(--green-dark);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background-color: var(--gold-accent);
+    color: var(--white-color);
+}
+.btn-secondary:hover {
+    background-color: #b38e4c;
+    transform: translateY(-3px);
+}
+
+/* ------------------- */
+/* Keunggulan Section  */
+/* ------------------- */
+#keunggulan {
+    background-color: var(--bg-light);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.feature-item {
+    background-color: var(--white-color);
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.feature-item h3 {
+    margin-bottom: 10px;
+}
+
+/* ------------------- */
+/* Produk Section      */
+/* ------------------- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    background: var(--white-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-premium);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--green-primary);
+    margin-bottom: 15px;
+}
+
+.btn-primary-outline {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 2px solid var(--green-primary);
+    color: var(--green-primary);
+    transition: all 0.3s ease;
+}
+
+.btn-primary-outline:hover {
+    background-color: var(--green-primary);
+    color: var(--white-color);
+}
+
+/* ------------------- */
+/* Cara Pemesanan      */
+/* ------------------- */
+#cara-pemesanan {
+    background-color: var(--bg-light);
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: center;
+    gap: 20px;
+}
+
+.step-item {
+    max-width: 250px;
+}
+
+.step-icon {
+    width: 60px;
+    height: 60px;
+    background-color: var(--green-primary);
+    color: var(--white-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0 auto 20px;
+}
+
+.step-arrow {
+    font-size: 2.5rem;
+    color: var(--gold-accent);
+    margin-top: 10px;
+}
+
+/* ------------------- */
+/* Tentang Kami Section */
+/* ------------------- */
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.about-content h2 {
+    margin-bottom: 20px;
+}
+
+/* ------------------- */
+/* Kontak & Lokasi     */
+/* ------------------- */
+#kontak {
+    padding-bottom: 0;
+}
+.contact-info {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.contact-info a {
+    color: var(--green-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.map-container {
+    width: 100%;
+}
+
+/* ------------------- */
+/* Footer              */
+/* ------------------- */
+footer {
+    background-color: var(--green-dark);
+    color: var(--white-color);
+    padding-top: 60px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-col h3, .footer-col h4 {
+    color: var(--white-color);
+    margin-bottom: 15px;
+}
+.footer-col p {
+    color: var(--gray-light);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li a {
+    color: var(--gray-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    color: var(--gold-accent);
+}
+
+.social-icons a {
+    color: var(--white-color);
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin-right: 15px;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--white-color);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: var(--gold-accent);
+    border-color: var(--gold-accent);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #4a7c59;
+}
+
+/* ------------------- */
+/* Responsive Design   */
+/* ------------------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+    h1 { font-size: 2.4rem; }
+    h2 { font-size: 2rem; }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .about-image {
+        margin-bottom: 30px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    section { padding: 60px 0; }
+    
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white-color);
+        flex-direction: column;
+        text-align: center;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease-out;
+    }
+    .main-nav.active {
+        max-height: 500px; /* Cukup besar untuk menampung menu */
+        border-top: 1px solid var(--gray-light);
+    }
+    
+    .main-nav ul {
+        flex-direction: column;
+        padding: 20px 0;
+    }
+    .main-nav ul li {
+        margin: 15px 0;
+    }
+
+    .hamburger-menu {
+        display: flex;
+    }
+    .hamburger-menu.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .hamburger-menu.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger-menu.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+    
+    .hero-content h1 { font-size: 2rem; }
+    .hero-content p { font-size: 1rem; }
+    .hero-cta { flex-direction: column; }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .steps-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .step-arrow {
+        transform: rotate(90deg);
+        margin: 10px 0;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .social-icons {
+        justify-content: center;
+    }
+}
+
